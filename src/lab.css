@@ -1,0 +1,152 @@
+.labmain {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 18px 24px 40px;
+  font-variant-numeric: tabular-nums;
+}
+.labmain .card {
+  padding: 16px;
+}
+.labnote {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.labactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0;
+}
+.labactions h2,
+.labactions h3 {
+  margin: 0 auto 0 0;
+}
+.labactions h2 {
+  font-size: 21px;
+}
+.labmetric {
+  margin-bottom: 15px;
+  color: var(--muted);
+}
+.labmetric strong {
+  color: var(--accent);
+  font-size: 29px;
+  font-weight: 550;
+  letter-spacing: -0.8px;
+}
+.labline {
+  width: 100%;
+  height: 160px;
+}
+.labmaps {
+  display: grid;
+  grid-template-columns: minmax(75px, 30%) 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+.labmap {
+  width: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  border-radius: 7px;
+}
+.labprofile {
+  width: 100%;
+  min-width: 0;
+  height: 145px;
+}
+.labmain input[type='range'],
+.labctrl input[type='range'],
+#labsearch {
+  width: 100%;
+}
+.labctrl {
+  display: block;
+  margin-block: 13px;
+  font-size: 13px;
+}
+.labctrl b {
+  float: right;
+  color: var(--accent);
+}
+.labctrl input {
+  display: block;
+}
+.labrows {
+  max-height: 245px;
+  overflow: auto;
+}
+.labrows th {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+.labshelf summary {
+  font-size: 13px;
+  padding-block: 7px;
+}
+.labshelf details {
+  border-bottom: 1px solid var(--line);
+}
+.labshelf h3,
+.labactions + h3 {
+  margin-top: 18px;
+}
+.labshelf button {
+  width: 100%;
+  display: block;
+  text-align: left;
+  margin-bottom: 3px;
+  background: transparent;
+  border-color: transparent;
+}
+.labshelf button span {
+  margin-right: 5px;
+  color: var(--muted);
+  font: 11px monospace;
+}
+.labshelf button.lselected {
+  background: var(--wash);
+  color: var(--accent);
+}
+.labpyramid {
+  display: grid;
+  grid-template-columns: 1fr 58px 1fr;
+  gap: 4px;
+  text-align: center;
+  margin: 4px 0;
+}
+.labpyramid span:first-child {
+  justify-self: end;
+  background: var(--accent);
+}
+.labpyramid span:last-child {
+  background: var(--sun);
+}
+.labregions {
+  overflow: auto;
+}
+@media (max-width: 940px) {
+  .labmain {
+    padding: 10px;
+  }
+  .labmain .card {
+    padding: 9px;
+  }
+}
+.labland {
+  width: 100%;
+  max-width: 540px;
+  display: block;
+  margin: 10px auto;
+  border-radius: 8px;
+  image-rendering: pixelated;
+}
+.labdensity {
+  width: 100%;
+  height: 145px;
+}

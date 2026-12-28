@@ -1,0 +1,4 @@
+# Only needed to regenerate data. Install the patched imaging dependency too.
+numpy==2.3.5
+scipy==1.17.0
+pyshp==3.2.0

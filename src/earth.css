@@ -1,0 +1,101 @@
+.earth-canvas {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  width: 100%;
+  height: 100%;
+}
+.earth-canvas:active {
+  cursor: grabbing;
+}
+.earth-controls .row {
+  margin: 9px 0;
+}
+.earth-controls .flex {
+  margin: 19px 0 3px;
+}
+.earth-controls .flex h3 {
+  margin: 0;
+}
+.earth-controls details {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+}
+.earth-controls summary {
+  padding: 2px 1px;
+  font-size: 13px;
+}
+.earth-controls summary small {
+  float: right;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+.earth-controls .earth-layer label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  cursor: pointer;
+}
+.earth-layer label span {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.earth-layer input[type='checkbox'] {
+  margin: 0 0 0 auto;
+  appearance: none;
+  display: inline-flex;
+  width: 30px;
+  height: 17px;
+  padding: 2px;
+  background: var(--line);
+  border: 0;
+  border-radius: 20px;
+  transition: background 0.16s;
+}
+.earth-layer input[type='checkbox']:checked {
+  background: var(--accent);
+}
+.earth-layer input[type='checkbox']:before {
+  content: '';
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  background: var(--ink);
+  transition: transform 0.16s;
+}
+.earth-layer input[type='checkbox']:checked:before {
+  transform: translateX(13px);
+  background: var(--back);
+}
+.earth-config {
+  padding-left: 18px;
+}
+.earth-config .row {
+  margin: 1px 0 6px;
+}
+.earth-config input[type='range'] {
+  flex: 1;
+  max-width: 145px;
+  height: 16px;
+}
+.earth-config input[type='number'] {
+  width: 65px;
+  padding: 2px;
+  font: 11px monospace;
+}
+.earth-gradient {
+  height: 5px;
+  border-radius: 5px;
+  margin: 5px 0;
+  background: linear-gradient(90deg, #203e90, #26b0c3, #81db91, #ffca59, #d63f41);
+}
+.earth-query {
+  border-left: 2px solid var(--accent);
+  padding: 5px 8px;
+  background: var(--wash);
+  border-radius: 3px;
+  color: var(--ink);
+}

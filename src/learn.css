@@ -1,0 +1,174 @@
+.ln,
+.lnTools {
+  overflow-wrap: anywhere;
+}
+.ln {
+  margin: auto;
+  max-width: 870px;
+  padding: clamp(15px, 3vw, 40px);
+}
+.ln > h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+.ln .card {
+  padding: clamp(15px, 2.2vw, 28px);
+  margin: 12px 0 18px;
+}
+.ln .card > h2 {
+  font-size: 20px;
+  line-height: 1.45;
+  margin: 14px 0 22px;
+}
+.ln .lnNav {
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--muted);
+  gap: 14px;
+  margin: 6px 0;
+}
+.ln .lnNav button {
+  font-size: 16px;
+  min-width: 40px;
+}
+.ln .lnChoice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px;
+  margin-top: 10px;
+  font-size: 15px;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+.ln .lnChoice b {
+  display: inline-block;
+  width: 25px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ln button.lnWrong {
+  border-color: var(--sun);
+  color: var(--sun);
+}
+.ln .lnChoice.on,
+.ln .lnChoice.lnWrong {
+  opacity: 1;
+}
+.ln .lnFeedback {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.ln .lnFeedback p {
+  margin-top: 6px;
+}
+.ln .lnData,
+.ln .lnCases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.ln .lnData div {
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 14px;
+}
+.ln .lnData strong {
+  display: block;
+  font-size: 24px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.ln .lnCases article {
+  margin: 0;
+}
+.ln article p {
+  margin-bottom: 16px;
+}
+.ln .lnCard {
+  width: 100%;
+  padding: 30px 14px;
+  background: var(--panel);
+  min-height: 220px;
+}
+.ln .lnCard h2 {
+  font-size: 22px;
+  margin: 14px 0 6px;
+}
+.ln .lnFig {
+  display: block;
+  max-width: 100%;
+  width: 420px;
+  border: 1px solid var(--line);
+}
+.ln .lnPick {
+  max-height: 260px;
+  overflow: auto;
+}
+.ln .lnPick button,
+.lnTools button {
+  display: block;
+  padding: 11px;
+  text-align: left;
+  width: 100%;
+  margin: 4px 0;
+}
+.lnTools button:not(.on) {
+  background: transparent;
+  border-color: transparent;
+}
+.lnTools button:hover {
+  color: var(--accent);
+}
+.lnTools label,
+.ln label:not(.row) {
+  display: block;
+  font-size: 13px;
+  margin: 12px 0;
+}
+.lnTools select,
+.lnTools textarea,
+.ln textarea,
+.ln label:not(.row) input,
+.ln label select,
+.lnTools progress {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+}
+.ln label.row select {
+  width: auto;
+}
+.lnTools details,
+.ln details {
+  margin: 10px 0;
+}
+.lnTools hr,
+.ln hr {
+  margin: 20px 0;
+}
+.lnTools progress {
+  height: 7px;
+  accent-color: var(--accent);
+}
+.ln li {
+  margin: 9px 0;
+}
+.ln button {
+  min-height: 38px;
+}
+.ln [role='alert'] {
+  color: var(--sun);
+}
+.lnTopo {
+  display: block;
+  width: 100%;
+  max-height: 160px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  background: var(--back);
+}

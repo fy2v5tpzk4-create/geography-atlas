@@ -1,0 +1,75 @@
+name: Geography Atlas checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Source, science and offline browsers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Verify manifest, MIT, map provenance and third-party notices
+        run: python tests/release_check.py
+      - name: Build twice, compare, run unit and scientific tests
+        run: python check.py
+      - name: Scan source, embedded assets, Git history and built HTML
+        run: python tools/privacy_check.py dist/Geography-Atlas.html
+      - name: Prepare both browser engines
+        run: |
+          python -m pip install -r requirements-browser.txt
+          python -m pip check
+          python -m playwright install --with-deps chromium webkit
+          echo "CHROMIUM=$(python -c 'from playwright.sync_api import sync_playwright; print(sync_playwright().start().chromium.executable_path)')" >> "$GITHUB_ENV"
+      - name: Offline startup, intercepted origin and local files
+        run: |
+          python tests/startup.py
+          python tests/startup.py --file
+          python tests/startup.py --webkit
+      - name: Globe, lab, fieldwork and study browser regressions
+        run: |
+          python tests/earth_browser.py
+          python tests/lab_browser.py
+          python tests/field_browser.py
+          python tests/learn_browser.py
+      - name: Chromium integration and offline workflow
+        run: python tests/integration.py
+      - name: WebKit integration and offline workflow
+        run: python tests/integration.py --webkit
+      - name: Verify final working tree
+        run: |
+          git diff --exit-code --stat
+          python tests/release_check.py
+  dependencies:
+    name: Dependency security and optional GIS tooling
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Audit PyPI dependencies including transitive requirements
+        run: |
+          python -m pip install pip-audit==2.10.1
+          python -m pip_audit --strict -r requirements-browser.txt -r tools/requirements-maps.txt
+      - name: Verify optional GIS tools and upstream security fix
+        run: |
+          python -m venv "$RUNNER_TEMP/maps"
+          source "$RUNNER_TEMP/maps/bin/activate"
+          python -m pip install -r tools/requirements-maps.txt -r tools/requirements-pillow.txt
+          python -m pip check
+          python tests/map_dependencies.py
+          python tools/earth_data.py --help

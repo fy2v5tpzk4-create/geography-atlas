@@ -1,0 +1,102 @@
+.gfStage {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.gfNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--muted);
+  gap: 6px;
+  font-size: 12px;
+}
+.gfNav strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+.gfNav,
+#gaFmap {
+  width: min(100%, max(300px, calc(100vh - 284px)));
+  width: min(100%, max(300px, calc(100dvh - 284px)));
+}
+#gaFmap {
+  display: block;
+  aspect-ratio: 1;
+  cursor: crosshair;
+  border-radius: 10px;
+  touch-action: manipulation;
+}
+#gaFinfo {
+  color: var(--accent);
+  font-weight: 600;
+}
+#gaFmsg {
+  color: var(--muted);
+  font-size: 12px;
+}
+.gf {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gf h3 {
+  margin: 6px 0 0;
+}
+.gf .card {
+  background: var(--wash);
+  margin: 0;
+}
+.gf .card p {
+  margin: 7px 0;
+  color: var(--accent);
+}
+.gfRow {
+  display: grid;
+  grid-template-columns: minmax(40px, 1fr) minmax(0, 56%);
+  align-items: center;
+  gap: 5px;
+}
+.gf textarea,
+.gf input,
+.gf select {
+  width: 100%;
+}
+.gfBtns,
+.gfTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.gfTabs:has(button:first-child:nth-last-child(4)) {
+  grid-template-columns: repeat(4, 1fr);
+}
+.gfTabs button {
+  padding: 7px 2px;
+  font-size: 12px;
+}
+.gf details input {
+  margin: 6px 0;
+}
+.gf small {
+  display: block;
+}
+.gf table {
+  font-variant-numeric: tabular-nums;
+}
+.gf td {
+  white-space: nowrap;
+}
+.gfGuide {
+  margin-top: 10px;
+  font-size: 12px;
+}
+.gfGuide summary {
+  color: var(--accent);
+}

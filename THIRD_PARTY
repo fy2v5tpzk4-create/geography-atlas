@@ -1,0 +1,85 @@
+Geography Atlas 1.0.0-rc.1 • Public source • Third-party notices
+=================================================================
+
+The standard MIT text in LICENSE covers the original software and accompanying
+documentation. It does not relicense third-party maps, source data, names or
+marks. Retain these notices and the upstream terms with copies and builds.
+地图和模型分开授权。保留上游数据的署名、使用限制和免责声明。不得用于导航。
+
+Included in src/earth-data.js
+------------------------------
+
+Made with Natural Earth. Tom Patterson, Nathaniel Vaughn Kelso and contributors.
+The publisher places its vector and raster map data in the public domain and
+allows modification and electronic redistribution. The original notice including
+supplier acknowledgments and limitations is in licenses/Natural-Earth-LICENSE.txt
+(trailing whitespace normalized). No logo artwork is included.
+
+  https://www.naturalearthdata.com/about/terms-of-use/
+  https://github.com/nvkelso/natural-earth-vector/blob/master/LICENSE.md
+  https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/LICENSE.md
+  Retrieved licence SHA-256 before whitespace normalization
+  2631b5b39b6d1acc56de75235109b5af2dbb4b0ac5a127b6f06185977247fd4b
+
+12 map archives, identifiers and scales in docs/Earth.md. The background is
+Natural Earth II cartographic shaded relief. It is resampled and JPEG tiled.
+Features are rasterized. Country labels and a city gazetteer are reduced.
+Simplified borders and claims are incomplete and do not imply endorsement.
+
+NOAA National Geophysical Data Center. 2009. ETOPO1 1 Arc-Minute Global
+Relief Model. NOAA National Centers for Environmental Information (NCEI).
+Amante, C. and B.W. Eakins, 2009. ETOPO1 1 Arc-Minute Global Relief Model
+Procedures, Data Sources and Analysis. NOAA Technical Memorandum NESDIS
+NGDC-24. National Geophysical Data Center, NOAA. doi:10.7289/V5C8276M.
+Local input and rights reviewed 2026-12-28. Ice-surface grid averaged from
+1 arc minute to 10 arc minutes, rounded to 5 m and encoded as PNG.
+
+  https://doi.org/10.7289/V5C8276M
+  https://www.ncei.noaa.gov/products/etopo-global-relief-model
+  https://www.ncei.noaa.gov/metadata/geoportal/rest/metadata/item/gov.noaa.ngdc.mgg.dem%3A316/html
+  https://www.ncei.noaa.gov/sites/default/files/2023-01/Frequently%20Asked%20Questions.pdf
+  Retrieved FAQ SHA-256
+  fc7efaf29118f3b3cc9e25977cb4196344c5acf66b336787f0db6f275426b08b
+
+NCEI's ETOPO1 FAQ identifies this public-domain product, requires no written
+permission or fee for use and requests attribution. The dataset record states
+that it is not subject to copyright protection within the United States.
+No claim is made about the copyright status of other NOAA products.
+
+Not to be used for navigation. Although these data are of high quality and
+useful for planning and modeling purposes, they are not suitable for navigation.
+For navigation, please refer to the NOS nautical chart series.
+
+Use liability: NOAA and NCEI cannot provide any warranty as to the accuracy,
+reliability, or completeness of furnished data. Users assume responsibility to
+determine the usability of these data. The user is responsible for the results
+of any application of this data for other than its intended purpose.
+
+Distribution liability: NOAA and NCEI make no warranty, expressed or implied,
+regarding these data, nor does the fact of distribution constitute such a
+warranty. NOAA and NCEI cannot assume liability for any damages caused by any
+errors or omissions in these data. If appropriate, NCEI can only certify that
+the data it distributes are an authentic copy of the records that were
+accepted for inclusion in the NCEI archives.
+
+Other references and excluded materials
+--------------------------------------
+
+Cambridge IGCSE Geography 0460 and AS & A Level Geography 9696 names are
+used only for identification. Rights in marks and official materials remain
+with their owners. No syllabus PDFs, official papers, marking schemes, logos
+or exam board endorsements are included.
+
+Retained attribution for omitted private-edition material, for provenance only.
+World Bank, World Development Indicators and Projects & Operations. Selected,
+joined, rounded, translated and adapted for education in the private edition.
+CC BY 4.0 with World Bank additional terms and applicable provider-specific
+conditions. The World Bank does not endorse these adaptations.
+  https://creativecommons.org/licenses/by/4.0/
+  https://data.worldbank.org/summary-terms-of-use
+Neither these datasets nor permission to redistribute them is supplied here.
+
+Fonts are provided by the operating system. No font files, satellite photos,
+browser binaries, third-party libraries or external exam content are bundled.
+Python, Node, Playwright, CI actions and optional map processing tools are
+independent prerequisites for the relevant workflows. Their own terms apply.
