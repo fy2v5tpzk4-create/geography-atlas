@@ -67,6 +67,8 @@ jobs:
           python -m pip_audit --strict -r requirements-browser.txt -r tools/requirements-maps.txt
       - name: Verify optional GIS tools and upstream security fix
         run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential libjpeg-dev zlib1g-dev
           python -m venv "$RUNNER_TEMP/maps"
           source "$RUNNER_TEMP/maps/bin/activate"
           python -m pip install -r tools/requirements-maps.txt -r tools/requirements-pillow.txt

@@ -35,6 +35,9 @@ The published data file needs no regeneration. To reproduce it, use the 12 origi
 
 The optional converter requires a separate Python 3.12 environment, Git, C build tools and JPEG and zlib development headers. Pillow 13.0.0 has an [ImageMath advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9). The converter does not call ImageMath. Use the [upstream fix](https://github.com/python-pillow/Pillow/commit/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08) pinned in the second file until a patched stable version has been reviewed. This source dependency is never packaged in the offline application.
 
+    # Debian / Ubuntu
+    sudo apt-get update
+    sudo apt-get install -y --no-install-recommends build-essential libjpeg-dev zlib1g-dev
     python -m pip install -r tools/requirements-maps.txt -r tools/requirements-pillow.txt
     python tests/map_dependencies.py
     python tools/earth_data.py MAP_INPUT_DIRECTORY regenerated.js
