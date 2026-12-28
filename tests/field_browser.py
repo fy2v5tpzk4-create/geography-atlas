@@ -14,6 +14,15 @@ with sync_playwright() as pw:
  p.evaluate("window.s=Engine.create();Field.mount(stage,left,right,'zh',s)")
  def sel(id,v):p.select_option('#gaF'+id,str(v))
  def click(id):p.click('#gaF'+id)
+ def download(button):
+  suffix={'word':'docx','out':'html','geo':'geojson','project':'json','task':'task.json'}.get(button,button)
+  print('Checking field export:',button,flush=True)
+  with p.expect_download() as ev:click(button)
+  item=ev.value
+  assert item.failure() is None and item.suggested_filename=='atlas-field.'+suffix,button
+  path=item.path()
+  assert path.stat().st_size>100,button
+  return path
  def pick(x,y):p.locator('#gaFmap').click(position={'x':x,'y':y})
  for i in range(32):
   sel('tool',i)
@@ -33,12 +42,11 @@ with sync_playwright() as pw:
   assert p.locator('#gaFanalysis img').count()==1
  click('tab2')
  for button in ['word','out','geo','csv','project','png']:
-  with p.expect_download() as ev:click(button)
-  f=ev.value.path();assert f.stat().st_size>100
+  f=download(button)
   if button=='project':project=f
  click('tab3')
- with p.expect_download() as ev:click('task')
- p.locator('#gaFfile').set_input_files(ev.value.path())
+ task=download('task')
+ p.locator('#gaFfile').set_input_files(task)
  p.wait_for_function("Field.save().rows.length===0")
  p.locator('#gaFfile').set_input_files(project)
  p.wait_for_function("Field.save().rows.length>=10")
@@ -61,9 +69,11 @@ with sync_playwright() as pw:
  assert [r['dist'] for r in rows]==list(range(0,701,100))
  assert all(r['distanceBasis']=='chainage' and r['errorUnit']=='m' for r in rows)
  click('tab2')
+ # Keep the two investigations in separate download bursts. Fast runners can
+ # otherwise issue eleven downloads in one second. Keep the 3500 ms event limit.
+ p.wait_for_timeout(1100)
  for button in ['csv','geo','out','word']:
-  with p.expect_download() as ev:click(button)
-  f=ev.value.path()
+  f=download(button)
   if button=='csv':
    with f.open(encoding='utf-8-sig',newline='') as stream:
     records=list(csv.DictReader(stream))
